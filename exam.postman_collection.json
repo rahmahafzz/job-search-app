@@ -1,0 +1,869 @@
+{
+	"info": {
+		"_postman_id": "0f1f7b00-db89-43e3-bf56-4156abcb626e",
+		"name": "exam",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29793257"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\":\"rahma\",\r\n    \"lastName\":\"hafez\",\r\n    \"email\":\"rahma2hafez@gmail.com\",\r\n    \"recoveryEmail\":\"rahma2hafez@gmail.com\",\r\n    \"password\":\"MyPassword123!\",\r\n    \"confirmPassword\":\"MyPassword123!\",\r\n    \"DOB\":\"2003-10-18\",\r\n    \"mobileNumber\":\"01288340412\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"identifier\": \"rahma2hafez@gmail.com\",\r\n    \"password\": \"MyPassword123!\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "forget_code",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"email\":\"rahma2hafez@gmail.com\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/forget_code",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"forget_code"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reset_password",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"rahma2hafez@gmail.com\",\r\n    \"password\":\"Mynewpass!5\",\r\n    \"confirmpass\":\"Mynewpass!5\",\r\n    \"code\":\"47742\"\r\n   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/reset_password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"reset_password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjlmZjhjMzhjNjQ3ZWY4OWY1ZWU3NCIsInZlcnNpb24iOjYsImlhdCI6MTcwNjY4OTQ2NH0.c6036jL6xq8OUooesbVzkiKLXBQGQDfDN4777DDELxw",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "company",
+			"item": [
+				{
+					"name": "add company",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjlmZjhjMzhjNjQ3ZWY4OWY1ZWU3NCIsInZlcnNpb24iOjcsImlhdCI6MTcwNjY5MDA3Nn0.mSsMNyToINHAi9K-ir02GyqQM8R-dO3GRJgsaFAf4iU",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"companyName\": \"user2t2\",\r\n  \"description\": \"A brief description of the company.\",\r\n  \"industry\": \"Technology\",\r\n  \"address\": \"123 Main Street, Cityville\",\r\n  \"numberOfEmployees\": \"100-500\",\r\n  \"companyEmail\": \"example532@example.com\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/company/add_company",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"add_company"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update company",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTg4YTAzM2ZlM2YzMjExZjI5MCIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYzMzY1M30.yroMsWp8ZeW2qAHCk5tsukj56RvKKZlcQvpyfWnNjho",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"companyName\": \"Example Company updated\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/company/update_company/65b92bb6a033fe3f3211f2b3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"update_company",
+								"65b92bb6a033fe3f3211f2b3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete compay",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTA3YTAzM2ZlM2YzMjExZjI4NyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYzMzUzNH0.Z1IqW6oj8NltJU-niVO6eh7c_nZXme2F609xW8p0U_w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/company/delete_company/65b92b14a033fe3f3211f29e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"delete_company",
+								"65b92b14a033fe3f3211f29e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get company data",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/company/get_company/65b91e996ef2212c2fc17a46",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"get_company",
+								"65b91e996ef2212c2fc17a46"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search company by name",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/company/search_company?companyName=tech44",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"search_company"
+							],
+							"query": [
+								{
+									"key": "companyName",
+									"value": "tech44"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all applications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/company/all_applications/65b918486c66de7545cb13e8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"company",
+								"all_applications",
+								"65b918486c66de7545cb13e8"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "job",
+			"item": [
+				{
+					"name": "add job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTA3YTAzM2ZlM2YzMjExZjI4NyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYzMzUzNH0.Z1IqW6oj8NltJU-niVO6eh7c_nZXme2F609xW8p0U_w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"jobTitle\": \"Software us1comp111 \",\r\n  \"jobLocation\": \"onsite\",\r\n  \"workingTime\": \"full-time\",\r\n  \"seniorityLevel\": \"Mid-Level\",\r\n  \"jobDescription\": \"Exciting opportunity for a skilled software engineer!\",\r\n  \"technicalSkills\": [\"JavaScript\", \"Node.js\", \"React\"],\r\n  \"softSkills\": [\"Teamwork\", \"Communication\"],\r\n  \"company\":\"65b92b2ba033fe3f3211f2a8\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/job/add_job",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"add_job"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update job",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTg4YTAzM2ZlM2YzMjExZjI5MCIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYzMzY1M30.yroMsWp8ZeW2qAHCk5tsukj56RvKKZlcQvpyfWnNjho",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"jobTitle\": \"Software Engineer updated\",\r\n  \"jobLocation\": \"onsite\",\r\n  \"workingTime\": \"full-time\"\r\n  \r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/job/update_job/65b92db3a033fe3f3211f2c8",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"update_job",
+								"65b92db3a033fe3f3211f2c8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete job",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/job/delete_job/65b8e0568bb1eaa3cadf65a0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"delete_job",
+								"65b8e0568bb1eaa3cadf65a0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all jobs with company",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/job/all_jobs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"all_jobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all jobs for company",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTA3YTAzM2ZlM2YzMjExZjI4NyIsInZlcnNpb24iOjEsImlhdCI6MTcwNjYzNTYzN30.6VEFiJ8e1xWQWJFQIDa4_1K9Cafzl8eL5E4OxctnZ5A",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/job/jobs_for_company?companyName=user2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"jobs_for_company"
+							],
+							"query": [
+								{
+									"key": "companyName",
+									"value": "user2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "filter jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiOGY2NmZiY2Q2NTBmYzllNDYyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYxMDMyMX0.cs1UoCynj7HmeAsoqFRyG_myd8qpOF4V6wifufZB0C8",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/job/filter?softSkills=Teamwork,Comminication&jobLocation=hybrid",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"filter"
+							],
+							"query": [
+								{
+									"key": "softSkills",
+									"value": "Teamwork,Comminication"
+								},
+								{
+									"key": "jobLocation",
+									"value": "hybrid"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "apply",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyYTYyYTAzM2ZlM2YzMjExZjI5NiIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYzMzg1M30.dCDMctun1rIlKbTz5y-4cylsrsy8DdJCv94LPJVQ2lA",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "userTechSkills[]",
+									"value": "JavaScript",
+									"type": "text"
+								},
+								{
+									"key": "userSoftSkills[]",
+									"value": "Communication",
+									"type": "text"
+								},
+								{
+									"key": "",
+									"type": "file",
+									"src": [],
+									"disabled": true
+								},
+								{
+									"key": "userSoftSkills[]",
+									"value": "Teamwork",
+									"type": "text"
+								},
+								{
+									"key": "userResume",
+									"type": "file",
+									"src": "/C:/Users/Amera Qaseem/Desktop/Asmaa Khaled Resume.pdf"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3000/job/apply/65b92e98a033fe3f3211f2e2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"job",
+								"apply",
+								"65b92e98a033fe3f3211f2e2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "update account",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiMDc5ODNiYzk1OTA4NjM1ZjdkYiIsInZlcnNpb24iOjEsImlhdCI6MTcwNjYwMzc2NH0.tWd2oKF4Zti26kESTcfFYy_RIN3sGOoh6zgagNq4phk",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstName\":\"rahma updated\",\r\n    \"lastName\":\"hafez\",\r\n    \"email\":\"rahma2hafez@gmail.com\",\r\n    \"recoveryEmail\":\"rahma2hafez@gmail.com\",\r\n\r\n    \"mobileNumber\":\"01009894547\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/user/update_account",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"update_account"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete accout",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjlmZjhjMzhjNjQ3ZWY4OWY1ZWU3NCIsInZlcnNpb24iOjcsImlhdCI6MTcwNjY5MDA3Nn0.mSsMNyToINHAi9K-ir02GyqQM8R-dO3GRJgsaFAf4iU",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/user/delete_account",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"delete_account"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get user account",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiN2EwYjYxYzEwYTkzZWRlNTIxMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYwNDQ3MH0.XBBAnVVwbCKKfbo68LtoZE9u9rS4JnJX5yWr5N6ibLc",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/user/get_user_account",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"get_user_account"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiN2EwYjYxYzEwYTkzZWRlNTIxMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYwNDQ3MH0.XBBAnVVwbCKKfbo68LtoZE9u9rS4JnJX5yWr5N6ibLc",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/user/get_profile/65b8b8f66fbcd650fc9e4623",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"get_profile",
+								"65b8b8f66fbcd650fc9e4623"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update password",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YmEwOGRjZDZjMmQzYWViYTFkMWQyMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjY5MDgwN30.i_U4nlUUtFQ71e69dRmCK-OhenH2-P1vmYqj5HN5F3I",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"currentPassword\":\"MyPassword123!\",\r\n    \"newPassword\":\"Mynewpass9!\",\r\n    \"confirmNewPassword\":\"Mynewpass9!\"\r\n    \r\n   \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/user/update_password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"update_password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get accounts with recoveryEmail",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjhiN2EwYjYxYzEwYTkzZWRlNTIxMyIsInZlcnNpb24iOjAsImlhdCI6MTcwNjYwNjIyN30.Ge3YdRL5oy0n7MptyLkGeH_e1FvT9aq2PKPtiwxB8kI",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"recoveryEmail\":\"rahma2hafez@gmail.com\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/user/get_accounts_by_recovery_email",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"user",
+								"get_accounts_by_recovery_email"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "application",
+			"item": [
+				{
+					"name": "get applications in excel sheet",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "auth",
+								"value": "rahma__eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1YjkyOTA3YTAzM2ZlM2YzMjExZjI4NyIsInZlcnNpb24iOjEsImlhdCI6MTcwNjYzNTYzN30.6VEFiJ8e1xWQWJFQIDa4_1K9Cafzl8eL5E4OxctnZ5A",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/application/export_applications?companyId=65b92b2ba033fe3f3211f2a8&date=2024-01-31",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"application",
+								"export_applications"
+							],
+							"query": [
+								{
+									"key": "auth",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "companyId",
+									"value": "65b92b2ba033fe3f3211f2a8"
+								},
+								{
+									"key": "date",
+									"value": "2024-01-31"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
