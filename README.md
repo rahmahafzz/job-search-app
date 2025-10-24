@@ -51,8 +51,9 @@ The system supports authentication, role-based authorization, and email-based ve
 ## Project Structure
 
 job-search-app/
+
 │
-├── src/
+├── src/------------
 │ ├── modules/
 │ │ ├── user/
 │ │ ├── company/
@@ -67,7 +68,7 @@ job-search-app/
 │ ├── database/
 │ │ └── connection.js
 │ └── index.js
-│
+│----------
 ├── .env
 ├── .gitignore
 ├── package.json
@@ -137,7 +138,7 @@ Example Endpoints
 | GET    | `/api/users/profile`  | Get user profile                |
 | PUT    | `/api/users/profile`  | Update user profile             |
 
-## 🧪 API Testing
+=>>>> API Testing
 
 You can test all endpoints using the included Postman collection:
 
